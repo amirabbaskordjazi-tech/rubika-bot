@@ -1,0 +1,31 @@
+name: Rubika Bot
+
+on:
+  schedule:
+    - cron: '30 4 * * *'
+    - cron: '30 18 * * *'
+
+jobs:
+  send:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - run: pip install requests
+
+      - name: Send morning greeting
+        if: github.event.schedule == '30 4 * * *'
+        env:
+          RUBIKA_TOKEN: ${{ secrets.RUBIKA_TOKEN }}
+        run: python rubika_bot.py morning
+
+      - name: Send night greeting
+        if: github.event.schedule == '30 18 * * *'
+        env:
+          RUBIKA_TOKEN: ${{ secrets.RUBIKA_TOKEN }}
+        run: python rubika_bot.py night
