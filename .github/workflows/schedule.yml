@@ -20,7 +20,7 @@ jobs:
       - run: pip install requests
 
       - name: Send morning greeting
-        if: github.event.schedule == '30 4 * * *'
+        if: github.event_name == 'workflow_dispatch' || github.event.schedule == '30 4 * * *'
         env:
           RUBIKA_TOKEN: ${{ secrets.RUBIKA_TOKEN }}
         run: python rubika_bot.py morning
