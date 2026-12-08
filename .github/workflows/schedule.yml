@@ -26,7 +26,7 @@ jobs:
         run: python rubika_bot.py morning
 
       - name: Send night greeting
-        if: github.event.schedule == '30 18 * * *'
+        if: github.event.schedule == '30 17 * * *'
         env:
           RUBIKA_TOKEN: ${{ secrets.RUBIKA_TOKEN }}
         run: python rubika_bot.py night
